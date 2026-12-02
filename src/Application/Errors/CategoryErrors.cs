@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Domain.Ids;
 
-namespace Application.Errors
+namespace Application.Errors;
+
+public abstract record CategoryErrors
 {
-    internal class CategoryErrors
-    {
-    }
+    public sealed record AlreadyExists(string Name) : CategoryErrors;
+    public sealed record NotFound(CategoryId Id) : CategoryErrors;
+    public sealed record Unhandled(Exception Exception) : CategoryErrors;
 }
